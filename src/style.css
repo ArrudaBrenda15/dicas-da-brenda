@@ -76,7 +76,7 @@ body {
 .botao-sair {
   position: absolute;
   top: 18px;
-  right: 20px;
+  right: 18.5%;
   z-index: 10;
   border: 0;
   border-radius: 18px;
@@ -90,6 +90,12 @@ body {
 
 .botao-sair:hover {
   background: #ffffff;
+}
+
+.botao-sair:focus-visible,
+.botao-fechar:focus-visible {
+  outline: 3px solid #bd45b9;
+  outline-offset: 2px;
 }
 
 .nav-inicio,
@@ -276,9 +282,17 @@ body {
 
   .botao-sair {
     top: 12px;
-    right: 12px;
+    right: 15%;
     padding: 7px 10px;
     font-size: 12px;
+  }
+
+  .pagina-exemplo > .botao-sair {
+    right: 12px;
+  }
+
+  .busca-imagem {
+    width: 10%;
   }
 }
 
@@ -301,19 +315,8 @@ body {
   background: rgba(255, 248, 252, 0.42);
 }
 
-.botao-voltar {
-  position: absolute;
-  top: 18px;
-  left: 20px;
-  z-index: 10;
-  border: 1px solid rgba(106, 49, 104, 0.24);
-  border-radius: 18px;
-  padding: 8px 14px;
-  background: rgba(255, 255, 255, 0.88);
-  color: #6a3168;
-  cursor: pointer;
-  font-weight: bold;
-  box-shadow: 0 3px 12px rgba(100, 30, 100, 0.14);
+.pagina-exemplo > .botao-sair {
+  right: 20px;
 }
 
 .painel-conteudo {
@@ -333,13 +336,43 @@ body {
   transform: translate(-50%, -50%);
 }
 
+.cabecalho-conteudo {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+  padding: 0 0 8px;
+  background: rgba(255, 255, 255, 0.98);
+}
+
 .rotulo-ilustrativo {
-  margin-bottom: 8px;
+  margin: 0;
   color: #9b428f;
   font-size: 12px;
   font-weight: bold;
   letter-spacing: 0.08em;
   text-transform: uppercase;
+}
+
+.botao-fechar {
+  flex: 0 0 auto;
+  width: 34px;
+  height: 34px;
+  border: 1px solid rgba(106, 49, 104, 0.24);
+  border-radius: 50%;
+  background: #ffffff;
+  color: #6a3168;
+  cursor: pointer;
+  font-size: 24px;
+  line-height: 1;
+}
+
+.botao-fechar:hover {
+  background: #fbf0fa;
 }
 
 .painel-conteudo h1 {

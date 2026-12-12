@@ -51,17 +51,12 @@ function mostrarConteudo(id, termo = "") {
   const pagina = document.createElement("main");
   pagina.className = "pagina-exemplo";
   pagina.innerHTML = `
-    <button
-      type="button"
-      class="botao-voltar"
-      aria-label="Fechar conteúdo e voltar à página inicial"
-      title="Fechar conteúdo"
-    >
-      Fechar ×
-    </button>
     <button type="button" class="botao-sair">Sair</button>
     <article class="painel-conteudo">
-      <p class="rotulo-ilustrativo">Prévia ilustrativa</p>
+      <header class="cabecalho-conteudo">
+        <p class="rotulo-ilustrativo">Prévia ilustrativa</p>
+        <button type="button" class="botao-fechar" aria-label="Fechar conteúdo" title="Fechar">×</button>
+      </header>
       <h1></h1>
       <p class="resumo-conteudo"></p>
       <ul class="lista-conteudo"></ul>
@@ -105,7 +100,7 @@ function mostrarConteudo(id, termo = "") {
   }
 
   app.replaceChildren(pagina);
-  pagina.querySelector(".botao-voltar").addEventListener("click", mostrarSite);
+  pagina.querySelector(".botao-fechar").addEventListener("click", mostrarSite);
   pagina.querySelector(".botao-sair").addEventListener("click", voltarParaLogin);
 }
 
@@ -159,7 +154,7 @@ function mostrarSite() {
     botao.addEventListener("click", () => {
       const topico = botao.dataset.topico;
       if (topico === "inicio") {
-        mostrarSite();
+        voltarParaLogin();
       } else {
         mostrarConteudo(topico);
       }
