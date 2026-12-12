@@ -1,5 +1,5 @@
 node_modules
 dist
 
-# Arquivos com informações privadas
+# Arquivos com informacoes privadas
 .env

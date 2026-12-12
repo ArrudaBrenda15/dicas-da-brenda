@@ -105,3 +105,7 @@ pnpm exec vp check
 Este projeto foi desenvolvido como parte da disciplina Projeto Integrador Extensionista II (PIE II), do curso de Análise e Desenvolvimento de Sistemas.
 
 O objetivo acadêmico é aplicar fundamentos de desenvolvimento web, integração entre frontend e backend, controle de versões e preparação do projeto para publicação em repositório remoto.
+
+## Repositório no GitHub
+
+Código-fonte publicado em: [https://github.com/ArrudaBrenda15/dicas-da-brenda](https://github.com/ArrudaBrenda15/dicas-da-brenda)
