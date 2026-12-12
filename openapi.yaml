@@ -1,0 +1,99 @@
+openapi: 3.0.3
+info:
+  title: Dicas da Brenda API
+  version: 1.0.0
+servers:
+  - url: http://localhost:3000
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+security:
+  - bearerAuth: []
+paths:
+  /api/health:
+    get:
+      security: []
+      responses:
+        "200":
+          description: API disponível
+  /api/auth/login:
+    post:
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [email, senha]
+              properties:
+                email:
+                  type: string
+                  format: email
+                senha:
+                  type: string
+      responses:
+        "200":
+          description: Login aceito
+        "400":
+          description: Dados inválidos
+        "401":
+          description: E-mail ou senha inválidos
+  /api/categorias:
+    get:
+      responses:
+        "200":
+          description: Lista de categorias
+  /api/dicas:
+    get:
+      responses:
+        "200":
+          description: Lista de dicas
+    post:
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [titulo, conteudo, id_categoria]
+              properties:
+                titulo:
+                  type: string
+                conteudo:
+                  type: string
+                id_categoria:
+                  type: integer
+      responses:
+        "201":
+          description: Dica criada
+        "400":
+          description: Dados inválidos
+  /api/dicas/{id}:
+    put:
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "204":
+          description: Dica atualizada
+        "404":
+          description: Dica não encontrada
+    delete:
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "204":
+          description: Dica excluída
+        "404":
+          description: Dica não encontrada

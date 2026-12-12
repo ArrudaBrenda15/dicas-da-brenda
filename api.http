@@ -1,0 +1,19 @@
+### Health
+GET http://localhost:3000/api/health
+
+### Login
+POST http://localhost:3000/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "brenda@exemplo.com",
+  "senha": "dicasbrenda123"
+}
+
+### Categorias
+GET http://localhost:3000/api/categorias
+Authorization: Bearer COLE_O_TOKEN_AQUI
+
+### Listar dicas
+GET http://localhost:3000/api/dicas
+Authorization: Bearer COLE_O_TOKEN_AQUI

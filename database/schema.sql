@@ -1,0 +1,29 @@
+CREATE DATABASE IF NOT EXISTS dicasdabrenda CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+USE dicasdabrenda;
+
+DROP TABLE IF EXISTS dica;
+DROP TABLE IF EXISTS categoria;
+DROP TABLE IF EXISTS usuario;
+
+CREATE TABLE usuario (
+  id_usuario INT AUTO_INCREMENT PRIMARY KEY,
+  nome VARCHAR(100) NOT NULL,
+  email VARCHAR(100) NOT NULL UNIQUE,
+  senha_hash CHAR(60) NOT NULL,
+  criado_em TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE categoria (
+  id_categoria INT AUTO_INCREMENT PRIMARY KEY,
+  nome VARCHAR(100) NOT NULL UNIQUE
+);
+
+CREATE TABLE dica (
+  id_dica INT AUTO_INCREMENT PRIMARY KEY,
+  titulo VARCHAR(120) NOT NULL,
+  conteudo VARCHAR(1000) NOT NULL,
+  id_categoria INT NOT NULL,
+  criada_em TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  CONSTRAINT fk_dica_categoria FOREIGN KEY (id_categoria)
+    REFERENCES categoria(id_categoria)
+);

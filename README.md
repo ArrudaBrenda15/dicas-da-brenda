@@ -2,9 +2,9 @@
 
 ## Descrição e objetivo
 
-O **Dicas da Brenda** é um site pessoal com dicas, ideias e conteúdos úteis para o cotidiano, desenvolvido como atividade prática do Projeto Integrador Extensionista II (PIE II).
+O **Dicas da Brenda** é um sistema pessoal para organizar dicas e categorias, desenvolvido como atividade prática do Projeto Integrador Extensionista II (PIE II).
 
-A proposta permite apresentar conteúdos visuais de forma simples e possui estrutura preparada para futuras expansões.
+O projeto possui frontend em Vite+, API Express, banco MySQL e login protegido por JWT.
 
 ## Tecnologias utilizadas
 
@@ -14,6 +14,8 @@ A proposta permite apresentar conteúdos visuais de forma simples e possui estru
 - Vite+
 - Node.js
 - Express
+- MySQL
+- JWT e bcryptjs
 - dotenv
 - Git e GitHub
 - pnpm
@@ -23,6 +25,7 @@ A proposta permite apresentar conteúdos visuais de forma simples e possui estru
 ```text
 dicasdabrenda/
 ├── assets/          # Imagens utilizadas pelo site
+├── database/        # Estrutura e dados iniciais do banco
 ├── server/          # API Express
 ├── src/             # Código JavaScript e estilos do frontend
 ├── index.html       # Página inicial
@@ -36,6 +39,7 @@ dicasdabrenda/
 
 - Node.js instalado
 - pnpm instalado
+- MySQL 8 ou superior
 
 ## Instalação das dependências
 
@@ -51,9 +55,31 @@ Crie um arquivo `.env` na raiz do projeto com base no `.env.example`:
 
 ```text
 PORT=3000
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_USER=root
+DB_PASSWORD=sua_senha
+DB_NAME=dicasdabrenda
+JWT_SECRET=troque_por_um_segredo_longo_e_aleatorio
+JWT_EXPIRES_IN=8h
 ```
 
-O arquivo `.env` contém informações locais e não deve ser enviado ao GitHub.
+O arquivo `.env` contém informações locais e não deve ser enviado ao GitHub. Gere um segredo seguro com:
+
+```powershell
+node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"
+```
+
+## Criar o banco
+
+No cliente MySQL:
+
+```sql
+SOURCE database/schema.sql;
+SOURCE database/seed.sql;
+```
+
+Os arquivos também podem ser executados no MySQL Workbench, HeidiSQL ou DBeaver, nesta ordem.
 
 ## Iniciar a API
 
@@ -105,6 +131,44 @@ pnpm exec vp check
 Este projeto foi desenvolvido como parte da disciplina Projeto Integrador Extensionista II (PIE II), do curso de Análise e Desenvolvimento de Sistemas.
 
 O objetivo acadêmico é aplicar fundamentos de desenvolvimento web, integração entre frontend e backend, controle de versões e preparação do projeto para publicação em repositório remoto.
+
+## Usuário de demonstração
+
+| E-mail             | Senha          |
+| ------------------ | -------------- |
+| brenda@exemplo.com | dicasbrenda123 |
+
+Para trocar a senha, gere um novo hash:
+
+```powershell
+node server\gerar-hash.js NOVA_SENHA
+```
+
+Substitua o valor de `senha_hash` em `database/seed.sql`.
+
+## Rotas da API
+
+| Método      | Rota              | Token |
+| ----------- | ----------------- | ----- |
+| GET         | `/api/health`     | Não   |
+| POST        | `/api/auth/login` | Não   |
+| GET         | `/api/categorias` | Sim   |
+| GET, POST   | `/api/dicas`      | Sim   |
+| PUT, DELETE | `/api/dicas/:id`  | Sim   |
+
+O contrato da API está em `openapi.yaml`. Testes manuais podem ser feitos em `api.http`.
+
+## Backup do banco
+
+```powershell
+mysqldump -u root -p dicasdabrenda > backup-dicasdabrenda.sql
+```
+
+Para restaurar:
+
+```powershell
+Get-Content backup-dicasdabrenda.sql | mysql -u root -p dicasdabrenda
+```
 
 ## Repositório no GitHub
 

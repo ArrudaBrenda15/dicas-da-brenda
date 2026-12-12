@@ -1,0 +1,46 @@
+import { entrar } from "../api.js";
+import { mensagem } from "../ui.js";
+
+export function telaLogin(raiz, aoEntrar) {
+  raiz.innerHTML = `
+    <main class="login">
+      <section class="cartao-login" aria-labelledby="titulo-login">
+        <h1 id="titulo-login">Dicas da Brenda</h1>
+        <p>Entre para acessar o site.</p>
+        <form id="form-login" novalidate>
+          <label>
+            E-mail
+            <input name="email" type="email" required autocomplete="username" />
+          </label>
+          <label>
+            Senha
+            <input name="senha" type="password" required autocomplete="current-password" />
+          </label>
+          <p id="msg-login" class="mensagem" role="status" hidden></p>
+          <button type="submit">Entrar</button>
+        </form>
+      </section>
+    </main>
+  `;
+
+  const form = raiz.querySelector("#form-login");
+  const msg = raiz.querySelector("#msg-login");
+
+  form.addEventListener("submit", async (evento) => {
+    evento.preventDefault();
+    const botao = form.querySelector("button");
+    botao.disabled = true;
+    mensagem(msg, "Entrando...", "info");
+
+    try {
+      await entrar(form.email.value, form.senha.value);
+      aoEntrar();
+    } catch (erro) {
+      mensagem(msg, erro.message);
+      form.senha.value = "";
+      form.senha.focus();
+    } finally {
+      botao.disabled = false;
+    }
+  });
+}
