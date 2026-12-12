@@ -1,0 +1,102 @@
+/* RESET */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  font-family: Arial, sans-serif;
+}
+
+/* PÁGINA INICIAL */
+#app {
+  width: 100%;
+  height: 100%;
+}
+
+.pagina-inicial {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  height: 100svh;
+
+  background-image: url("../assets/paginainicial.jpg");
+  background-size: 100% 100%;
+  background-position: center;
+  background-repeat: no-repeat;
+
+  overflow: hidden;
+}
+
+/* BOTÃO SOBRE O CARTÃO DE ANIVERSÁRIO */
+.botao-cartoes {
+  position: absolute;
+
+  left: 3.5%;
+  top: 84%;
+
+  padding: 13px 22px;
+
+  background: linear-gradient(135deg, #ec3d9b, #bd45b9);
+
+  color: #ffffff;
+
+  font-size: 15px;
+  font-weight: bold;
+
+  border: 2px solid rgba(255, 255, 255, 0.8);
+  border-radius: 30px;
+
+  box-shadow: 0 4px 12px rgba(100, 30, 100, 0.25);
+
+  cursor: pointer;
+
+  transition: all 0.25s ease;
+
+  z-index: 10;
+}
+
+.botao-cartoes:hover {
+  transform: scale(1.05);
+  background: linear-gradient(135deg, #bd45b9, #8b399f);
+}
+
+.status-api {
+  position: absolute;
+  right: 16px;
+  bottom: 16px;
+  z-index: 10;
+  padding: 7px 10px;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.88);
+  color: #6a3168;
+  font-size: 12px;
+  box-shadow: 0 2px 8px rgba(100, 30, 100, 0.12);
+}
+
+/* CELULARES */
+@media (max-width: 700px) {
+  .pagina-inicial {
+    background-size: 100% 100%;
+  }
+
+  .botao-cartoes {
+    left: 50%;
+    top: 84%;
+    transform: translateX(-50%);
+
+    width: max-content;
+    max-width: 90%;
+    font-size: 13px;
+    padding: 11px 17px;
+  }
+
+  .botao-cartoes:hover {
+    transform: translateX(-50%) scale(1.05);
+  }
+}
