@@ -165,7 +165,7 @@ body {
 
 .botao-comecar {
   left: 20.1%;
-  top: 42.3%;
+  top: 38.3%;
   width: 12.8%;
   height: 5.8%;
   border-radius: 999px;
@@ -177,7 +177,7 @@ body {
 .categoria-decoracao,
 .categoria-estudos,
 .categoria-dicas {
-  top: 50.7%;
+  top: 45.7%;
   height: 9.3%;
   border-radius: 20px;
 }
@@ -215,8 +215,8 @@ body {
 .destaque-aniversario,
 .destaque-flores,
 .destaque-receitas {
-  top: 68.2%;
-  height: 24.2%;
+  top: 61.3%;
+  height: 26.9%;
   border-radius: 18px;
 }
 
@@ -238,17 +238,17 @@ body {
 .newsletter-imagem {
   position: absolute;
   right: 3.1%;
-  top: 62.2%;
+  top: 57.3%;
   z-index: 11;
   width: 21.8%;
-  height: 31.8%;
+  height: 30.4%;
   border-radius: 18px;
 }
 
 .newsletter-imagem input {
   position: absolute;
   left: 9%;
-  top: 35%;
+  top: 49%;
   width: 82%;
   height: 17%;
   border: 0;
