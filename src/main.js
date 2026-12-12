@@ -1,36 +1,105 @@
 import "./style.css";
 import { lerToken, sair } from "./api.js";
+import { conteudosIlustrativos } from "./conteudos-ilustrativos.js";
 import { telaLogin } from "./pages/login.js";
 
 const app = document.querySelector("#app");
 
-function mostrarPaginaExemplo() {
-  app.innerHTML = `
-    <main class="pagina-exemplo">
-      <button type="button" class="botao-voltar">Voltar</button>
-      <button type="button" class="botao-sair">Sair</button>
-      <section class="conteudo-exemplo" aria-label="Conteúdos ilustrativos">
-        <button type="button" class="cartao-exemplo">
-          <span>Ideias de decoração</span>
-          <small>Conteúdo ilustrativo</small>
-        </button>
-        <button type="button" class="cartao-exemplo">
-          <span>Cartões personalizados</span>
-          <small>Conteúdo ilustrativo</small>
-        </button>
-        <button type="button" class="cartao-exemplo">
-          <span>Mensagens especiais</span>
-          <small>Conteúdo ilustrativo</small>
-        </button>
+function voltarParaLogin() {
+  sair();
+  telaLogin(app, mostrarSite);
+}
+
+function normalizarTexto(texto) {
+  return texto
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase();
+}
+
+function buscarConteudo(termo) {
+  const busca = normalizarTexto(termo.trim());
+  if (!busca) return;
+
+  const correspondencia = Object.entries(conteudosIlustrativos).find(([, conteudo]) => {
+    const texto = normalizarTexto(
+      `${conteudo.titulo} ${conteudo.resumo} ${conteudo.pontos.join(" ")}`,
+    );
+    return texto.includes(busca);
+  });
+
+  if (correspondencia) {
+    mostrarConteudo(correspondencia[0]);
+    return;
+  }
+
+  mostrarConteudo("busca-sem-resultado", termo.trim());
+}
+
+function mostrarConteudo(id, termo = "") {
+  const conteudo =
+    id === "busca-sem-resultado"
+      ? {
+          titulo: "Nenhuma dica encontrada",
+          resumo: `Não encontramos conteúdo para “${termo}”. Tente buscar por cartões, artesanato, culinária, decoração ou estudos.`,
+          pontos: [],
+          fontes: [],
+        }
+      : conteudosIlustrativos[id];
+  if (!conteudo) return;
+
+  const pagina = document.createElement("main");
+  pagina.className = "pagina-exemplo";
+  pagina.innerHTML = `
+    <button type="button" class="botao-voltar">Voltar ao início</button>
+    <button type="button" class="botao-sair">Sair</button>
+    <article class="painel-conteudo">
+      <p class="rotulo-ilustrativo">Prévia ilustrativa</p>
+      <h1></h1>
+      <p class="resumo-conteudo"></p>
+      <ul class="lista-conteudo"></ul>
+      <p class="aviso-autoria">
+        Texto de demonstração, resumido em linguagem própria com base em referências abertas.
+        O conteúdo autoral da Brenda será incluído posteriormente.
+      </p>
+      <section class="referencias" aria-label="Referências para leitura complementar" hidden>
+        <h2>Referências para leitura complementar</h2>
+        <ul></ul>
       </section>
-    </main>
+    </article>
   `;
 
-  app.querySelector(".botao-voltar").addEventListener("click", mostrarSite);
-  app.querySelector(".botao-sair").addEventListener("click", () => {
-    sair();
-    telaLogin(app, mostrarSite);
-  });
+  pagina.querySelector("h1").textContent = conteudo.titulo;
+  pagina.querySelector(".resumo-conteudo").textContent = conteudo.resumo;
+
+  const lista = pagina.querySelector(".lista-conteudo");
+  for (const ponto of conteudo.pontos) {
+    const item = document.createElement("li");
+    item.textContent = ponto;
+    lista.append(item);
+  }
+
+  if (conteudo.fontes.length > 0) {
+    const referencias = pagina.querySelector(".referencias");
+    const listaFontes = referencias.querySelector("ul");
+
+    for (const fonte of conteudo.fontes) {
+      const item = document.createElement("li");
+      const link = document.createElement("a");
+      link.href = fonte.url;
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      link.textContent = fonte.titulo;
+      item.append(link);
+      listaFontes.append(item);
+    }
+
+    referencias.hidden = false;
+  }
+
+  app.replaceChildren(pagina);
+  pagina.querySelector(".botao-voltar").addEventListener("click", mostrarSite);
+  pagina.querySelector(".botao-sair").addEventListener("click", voltarParaLogin);
 }
 
 function mostrarSite() {
@@ -39,11 +108,11 @@ function mostrarSite() {
       <button type="button" class="botao-sair">Sair</button>
 
       <nav class="navegacao-imagem" aria-label="Navegação principal">
-        <button type="button" class="area-botao nav-inicio">Início</button>
-        <button type="button" class="area-botao nav-tutoriais">Tutoriais</button>
-        <button type="button" class="area-botao nav-exemplos">Exemplos</button>
-        <button type="button" class="area-botao nav-downloads">Downloads</button>
-        <button type="button" class="area-botao nav-sobre">Sobre</button>
+        <button type="button" class="area-botao nav-inicio" data-topico="inicio">Início</button>
+        <button type="button" class="area-botao nav-tutoriais" data-topico="tutoriais">Tutoriais</button>
+        <button type="button" class="area-botao nav-exemplos" data-topico="exemplos">Exemplos</button>
+        <button type="button" class="area-botao nav-downloads" data-topico="downloads">Downloads</button>
+        <button type="button" class="area-botao nav-sobre" data-topico="sobre">Sobre</button>
       </nav>
 
       <form class="busca-imagem" role="search">
@@ -51,21 +120,21 @@ function mostrarSite() {
         <input id="busca-dicas" type="search" placeholder="Buscar dicas..." />
       </form>
 
-      <button type="button" class="area-botao botao-comecar">Comece agora</button>
+      <button type="button" class="area-botao botao-comecar" data-topico="comecar">Comece agora</button>
 
       <section class="categorias-imagem" aria-label="Categorias">
-        <button type="button" class="area-botao categoria-cartoes">Cartões</button>
-        <button type="button" class="area-botao categoria-artesanato">Artesanato</button>
-        <button type="button" class="area-botao categoria-culinaria">Culinária</button>
-        <button type="button" class="area-botao categoria-decoracao">Decoração</button>
-        <button type="button" class="area-botao categoria-estudos">Estudos</button>
-        <button type="button" class="area-botao categoria-dicas">Dicas Extras</button>
+        <button type="button" class="area-botao categoria-cartoes" data-topico="cartoes">Cartões</button>
+        <button type="button" class="area-botao categoria-artesanato" data-topico="artesanato">Artesanato</button>
+        <button type="button" class="area-botao categoria-culinaria" data-topico="culinaria">Culinária</button>
+        <button type="button" class="area-botao categoria-decoracao" data-topico="decoracao">Decoração</button>
+        <button type="button" class="area-botao categoria-estudos" data-topico="estudos">Estudos</button>
+        <button type="button" class="area-botao categoria-dicas" data-topico="dicas">Dicas Extras</button>
       </section>
 
       <section class="destaques-imagem" aria-label="Destaques">
-        <button type="button" class="area-botao destaque-aniversario">Cartão de Aniversário Personalizado - Ler mais</button>
-        <button type="button" class="area-botao destaque-flores">Flores de Papel Passo a Passo - Ler mais</button>
-        <button type="button" class="area-botao destaque-receitas">Receitas Simples e Deliciosas - Ler mais</button>
+        <button type="button" class="area-botao destaque-aniversario" data-topico="aniversario">Cartão de Aniversário Personalizado - Ler mais</button>
+        <button type="button" class="area-botao destaque-flores" data-topico="flores">Flores de Papel Passo a Passo - Ler mais</button>
+        <button type="button" class="area-botao destaque-receitas" data-topico="receitas">Receitas Simples e Deliciosas - Ler mais</button>
       </section>
 
       <form class="newsletter-imagem">
@@ -78,29 +147,29 @@ function mostrarSite() {
     </main>
   `;
 
-  const statusApi = app.querySelector(".status-api");
-  const botaoSair = app.querySelector(".botao-sair");
-
-  botaoSair.addEventListener("click", () => {
-    sair();
-    telaLogin(app, mostrarSite);
+  app.querySelector(".botao-sair").addEventListener("click", voltarParaLogin);
+  app.querySelectorAll("[data-topico]").forEach((botao) => {
+    botao.addEventListener("click", () => {
+      const topico = botao.dataset.topico;
+      if (topico === "inicio") {
+        mostrarSite();
+      } else {
+        mostrarConteudo(topico);
+      }
+    });
   });
-
-  app.querySelector(".botao-comecar").addEventListener("click", mostrarPaginaExemplo);
-  app.querySelectorAll(".categorias-imagem button").forEach((botao) => {
-    botao.addEventListener("click", mostrarPaginaExemplo);
-  });
-  app.querySelectorAll(".destaques-imagem button").forEach((botao) => {
-    botao.addEventListener("click", mostrarPaginaExemplo);
-  });
-  app.querySelector(".nav-exemplos").addEventListener("click", mostrarPaginaExemplo);
 
   app.querySelector(".busca-imagem").addEventListener("submit", (evento) => {
     evento.preventDefault();
+    buscarConteudo(app.querySelector("#busca-dicas").value);
   });
+
   app.querySelector(".newsletter-imagem").addEventListener("submit", (evento) => {
     evento.preventDefault();
+    mostrarConteudo("newsletter");
   });
+
+  const statusApi = app.querySelector(".status-api");
 
   async function verificarApi() {
     try {

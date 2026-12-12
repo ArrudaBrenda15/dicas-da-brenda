@@ -316,46 +316,80 @@ body {
   box-shadow: 0 3px 12px rgba(100, 30, 100, 0.14);
 }
 
-.conteudo-exemplo {
+.painel-conteudo {
   position: absolute;
   left: 50%;
-  bottom: 8%;
+  top: 50%;
   z-index: 2;
-  width: min(900px, 82%);
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 18px;
-  transform: translateX(-50%);
+  width: min(720px, 86%);
+  max-height: 78svh;
+  overflow: auto;
+  padding: clamp(20px, 4vw, 36px);
+  border: 1px solid rgba(106, 49, 104, 0.18);
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.95);
+  color: #453b45;
+  box-shadow: 0 12px 40px rgba(70, 30, 70, 0.2);
+  transform: translate(-50%, -50%);
 }
 
-.cartao-exemplo {
-  min-height: 150px;
-  border: 2px dashed rgba(106, 49, 104, 0.42);
-  border-radius: 18px;
-  display: grid;
-  align-content: center;
-  gap: 8px;
-  padding: 18px;
-  background: rgba(255, 255, 255, 0.24);
-  color: #6a3168;
-  cursor: pointer;
-  text-align: center;
-  backdrop-filter: blur(2px);
-}
-
-.cartao-exemplo span {
-  font-size: 18px;
-  font-weight: bold;
-}
-
-.cartao-exemplo small {
-  color: #7d667a;
+.rotulo-ilustrativo {
+  margin-bottom: 8px;
+  color: #9b428f;
   font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
 }
 
-.cartao-exemplo:hover {
-  background: rgba(255, 255, 255, 0.48);
-  border-style: solid;
+.painel-conteudo h1 {
+  margin-bottom: 12px;
+  color: #6a3168;
+  font-size: clamp(24px, 4vw, 34px);
+}
+
+.resumo-conteudo {
+  line-height: 1.6;
+}
+
+.lista-conteudo {
+  display: grid;
+  gap: 10px;
+  margin: 20px 0;
+  padding-left: 22px;
+  line-height: 1.5;
+}
+
+.aviso-autoria {
+  padding: 12px 14px;
+  border-left: 4px solid #bd45b9;
+  border-radius: 6px;
+  background: #fbf0fa;
+  color: #65465f;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.referencias {
+  margin-top: 20px;
+}
+
+.referencias h2 {
+  margin-bottom: 8px;
+  color: #6a3168;
+  font-size: 16px;
+}
+
+.referencias ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  padding-left: 18px;
+}
+
+.referencias a {
+  color: #753b76;
+  text-underline-offset: 3px;
 }
 
 .login {
@@ -420,4 +454,12 @@ body {
 .mensagem[data-tipo="info"] {
   background: #e8f4e8;
   color: #286128;
+}
+
+@media (max-width: 700px) {
+  .painel-conteudo {
+    top: 54%;
+    width: 90%;
+    max-height: 74svh;
+  }
 }

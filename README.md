@@ -158,6 +158,10 @@ Substitua o valor de `senha_hash` em `database/seed.sql`.
 
 O contrato da API está em `openapi.yaml`. Testes manuais podem ser feitos em `api.http`.
 
+## Conteúdo ilustrativo
+
+Os botões da página inicial abrem textos demonstrativos resumidos em linguagem própria, com links para referências abertas de leitura. Eles não representam conteúdo autoral da Brenda; os textos e materiais próprios serão adicionados posteriormente.
+
 ## Backup do banco
 
 ```powershell
