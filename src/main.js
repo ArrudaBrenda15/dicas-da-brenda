@@ -51,7 +51,14 @@ function mostrarConteudo(id, termo = "") {
   const pagina = document.createElement("main");
   pagina.className = "pagina-exemplo";
   pagina.innerHTML = `
-    <button type="button" class="botao-voltar">Voltar ao início</button>
+    <button
+      type="button"
+      class="botao-voltar"
+      aria-label="Fechar conteúdo e voltar à página inicial"
+      title="Fechar conteúdo"
+    >
+      Fechar ×
+    </button>
     <button type="button" class="botao-sair">Sair</button>
     <article class="painel-conteudo">
       <p class="rotulo-ilustrativo">Prévia ilustrativa</p>
